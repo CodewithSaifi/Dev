@@ -83,60 +83,74 @@ export default function Navigation() {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className="md:hidden text-slate-600 hover:text-purple-600"
+          {/* Mobile Menu Button with Animation */}
+          <button
+            className="md:hidden relative w-10 h-10 flex flex-col items-center justify-center space-y-1 text-slate-600 hover:text-purple-600 transition-colors duration-200"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+            <span 
+              className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                isMenuOpen ? 'rotate-45 translate-y-1.5' : ''
+              }`}
+            />
+            <span 
+              className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                isMenuOpen ? 'opacity-0' : ''
+              }`}
+            />
+            <span 
+              className={`block w-6 h-0.5 bg-current transition-all duration-300 ${
+                isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
+              }`}
+            />
+          </button>
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-slate-200">
-            <div className="flex flex-col space-y-4 pt-4">
+        {/* Mobile Menu with Smooth Animation */}
+        <div className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
+          isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        }`}>
+          <div className="border-t border-slate-200/50 bg-white/95 backdrop-blur-sm">
+            <div className="flex flex-col items-center space-y-6 py-8 px-6">
               <button 
                 onClick={() => scrollToSection("home")}
-                className="text-slate-600 hover:text-purple-600 transition-colors duration-200 text-left"
+                className="text-lg font-medium text-slate-600 hover:text-purple-600 transition-all duration-200 hover:scale-105"
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection("about")}
-                className="text-slate-600 hover:text-purple-600 transition-colors duration-200 text-left"
+                className="text-lg font-medium text-slate-600 hover:text-purple-600 transition-all duration-200 hover:scale-105"
               >
                 About
               </button>
               <button 
                 onClick={() => scrollToSection("skills")}
-                className="text-slate-600 hover:text-purple-600 transition-colors duration-200 text-left"
+                className="text-lg font-medium text-slate-600 hover:text-purple-600 transition-all duration-200 hover:scale-105"
               >
                 Skills
               </button>
               <button 
                 onClick={() => scrollToSection("projects")}
-                className="text-slate-600 hover:text-purple-600 transition-colors duration-200 text-left"
+                className="text-lg font-medium text-slate-600 hover:text-purple-600 transition-all duration-200 hover:scale-105"
               >
                 Projects
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="text-slate-600 hover:text-purple-600 transition-colors duration-200 text-left"
+                className="text-lg font-medium text-slate-600 hover:text-purple-600 transition-all duration-200 hover:scale-105"
               >
                 Contact
               </button>
               <Button 
                 onClick={downloadCV}
-                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 text-center"
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl px-8 py-3"
               >
                 Download CV
               </Button>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
