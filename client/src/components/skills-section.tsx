@@ -42,10 +42,10 @@ const toolsSkills = [
   { name: "NPM", icon: SiNpm, color: "text-red-500" },
 ];
 
-const TechIcon = ({ name, icon: Icon, color }: { name: string; icon: any; color: string }) => (
-  <div className="flex flex-col items-center p-4 bg-slate-800 rounded-lg hover:bg-slate-700 transition-all duration-300 hover:scale-105 group">
-    <Icon className={`text-4xl ${color} mb-3 group-hover:scale-110 transition-transform duration-300`} />
-    <span className="text-sm text-slate-300 text-center font-medium">{name}</span>
+const SkillBadge = ({ name, icon: Icon, color }: { name: string; icon: any; color: string }) => (
+  <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-4 py-3 hover:bg-white/20 transition-all duration-300 border border-white/20">
+    <Icon className={`text-2xl ${color}`} />
+    <span className="text-white font-medium">{name}</span>
   </div>
 );
 
@@ -58,11 +58,11 @@ const SkillCategory = ({
   skills: typeof frontendSkills;
   iconColor: string;
 }) => (
-  <div className="mb-12">
-    <h3 className={`text-2xl font-bold mb-6 text-center ${iconColor}`}>{title}</h3>
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+  <div className="mb-16">
+    <h3 className={`text-2xl font-bold mb-8 text-center ${iconColor}`}>{title}</h3>
+    <div className="flex flex-wrap justify-center gap-4">
       {skills.map((skill) => (
-        <TechIcon key={skill.name} name={skill.name} icon={skill.icon} color={skill.color} />
+        <SkillBadge key={skill.name} name={skill.name} icon={skill.icon} color={skill.color} />
       ))}
     </div>
   </div>
@@ -79,19 +79,19 @@ export default function SkillsSection() {
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <SkillCategory
-            title="Frontend Technologies"
+            title="Frontend Development"
             skills={frontendSkills}
             iconColor="text-purple-400"
           />
           <SkillCategory
-            title="Backend Technologies"
+            title="Backend Development"
             skills={backendSkills}
             iconColor="text-indigo-400"
           />
           <SkillCategory
-            title="Tools & Development"
+            title="Tools & Technologies"
             skills={toolsSkills}
             iconColor="text-pink-400"
           />
