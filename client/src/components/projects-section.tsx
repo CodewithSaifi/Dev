@@ -101,7 +101,7 @@ export default function ProjectsSection() {
                 <div className="flex gap-3">
                   <Button 
                     asChild
-                    className="flex-1 bg-blue-500 text-white hover:bg-blue-600"
+                    className="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700"
                   >
                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-4 w-4" />
@@ -111,7 +111,7 @@ export default function ProjectsSection() {
                   <Button 
                     asChild
                     variant="outline"
-                    className="flex-1 border-slate-300 text-slate-700 hover:border-blue-500 hover:text-blue-500"
+                    className="flex-1 border-slate-300 text-slate-700 hover:border-purple-600 hover:text-purple-600"
                   >
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                       <Github className="mr-2 h-4 w-4" />
@@ -125,7 +125,7 @@ export default function ProjectsSection() {
         </div>
 
         <div className="text-center mt-12">
-          <Button asChild size="lg" className="bg-blue-500 text-white hover:bg-blue-600">
+          <Button asChild size="lg" className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700">
             <a href="https://github.com" target="_blank" rel="noopener noreferrer">
               <Github className="mr-2 h-4 w-4" />
               View All Projects on GitHub

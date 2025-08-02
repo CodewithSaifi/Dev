@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
             <div className="text-2xl font-bold mb-2">
-              <span className="text-blue-400">&lt;</span>Dev<span className="text-blue-400">/&gt;</span>
+              <span className="text-purple-400">&lt;</span>Dev<span className="text-purple-400">/&gt;</span>
             </div>
             <p className="text-slate-400">© 2024 Developer Portfolio. All rights reserved.</p>
           </div>

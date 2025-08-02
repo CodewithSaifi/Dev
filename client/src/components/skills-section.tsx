@@ -81,19 +81,19 @@ export default function SkillsSection() {
             icon={Laptop}
             title="Frontend Development"
             skills={frontendSkills}
-            iconColor="text-blue-400"
+            iconColor="text-purple-400"
           />
           <SkillCard
             icon={Server}
             title="Backend Development"
             skills={backendSkills}
-            iconColor="text-green-400"
+            iconColor="text-indigo-400"
           />
           <SkillCard
             icon={Settings}
             title="Tools & Others"
             skills={toolsSkills}
-            iconColor="text-purple-400"
+            iconColor="text-pink-400"
           />
         </div>
 

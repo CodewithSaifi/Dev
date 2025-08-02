@@ -79,7 +79,7 @@ export default function ContactSection() {
 
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="bg-blue-100 text-blue-500 w-12 h-12 rounded-lg flex items-center justify-center">
+                <div className="bg-purple-100 text-purple-600 w-12 h-12 rounded-lg flex items-center justify-center">
                   <Mail className="h-6 w-6" />
                 </div>
                 <div>
@@ -89,7 +89,7 @@ export default function ContactSection() {
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="bg-green-100 text-green-500 w-12 h-12 rounded-lg flex items-center justify-center">
+                <div className="bg-indigo-100 text-indigo-600 w-12 h-12 rounded-lg flex items-center justify-center">
                   <Phone className="h-6 w-6" />
                 </div>
                 <div>
@@ -99,7 +99,7 @@ export default function ContactSection() {
               </div>
 
               <div className="flex items-center space-x-4">
-                <div className="bg-purple-100 text-purple-500 w-12 h-12 rounded-lg flex items-center justify-center">
+                <div className="bg-pink-100 text-pink-600 w-12 h-12 rounded-lg flex items-center justify-center">
                   <MapPin className="h-6 w-6" />
                 </div>
                 <div>
@@ -117,7 +117,7 @@ export default function ContactSection() {
                   href="https://github.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors duration-200"
+                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-purple-600 hover:text-white transition-colors duration-200"
                 >
                   <Github className="h-5 w-5" />
                 </a>
@@ -125,7 +125,7 @@ export default function ContactSection() {
                   href="https://linkedin.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors duration-200"
+                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors duration-200"
                 >
                   <Linkedin className="h-5 w-5" />
                 </a>
@@ -133,7 +133,7 @@ export default function ContactSection() {
                   href="https://twitter.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors duration-200"
+                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors duration-200"
                 >
                   <Twitter className="h-5 w-5" />
                 </a>
@@ -141,7 +141,7 @@ export default function ContactSection() {
                   href="https://codepen.io" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors duration-200"
+                  className="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center hover:bg-teal-600 hover:text-white transition-colors duration-200"
                 >
                   <Send className="h-5 w-5" />
                 </a>
@@ -236,7 +236,7 @@ export default function ContactSection() {
               <Button 
                 type="submit" 
                 disabled={contactMutation.isPending}
-                className="w-full bg-blue-500 text-white hover:bg-blue-600 py-4"
+                className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 py-4"
               >
                 <Send className="mr-2 h-4 w-4" />
                 {contactMutation.isPending ? "Sending..." : "Send Message"}

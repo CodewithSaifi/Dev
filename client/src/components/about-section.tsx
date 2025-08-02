@@ -13,7 +13,7 @@ export default function AboutSection() {
           <div>
             <div className="prose prose-lg text-slate-600">
               <p className="mb-6">
-                I'm a dedicated Full Stack Developer with <span className="text-blue-500 font-semibold">3+ years of experience</span> 
+                I'm a dedicated Full Stack Developer with <span className="text-purple-600 font-semibold">3+ years of experience</span> 
                 building scalable web applications. I specialize in modern JavaScript frameworks and have a passion 
                 for creating intuitive user experiences.
               </p>
@@ -30,11 +30,11 @@ export default function AboutSection() {
 
             <div className="grid grid-cols-2 gap-6 mt-8">
               <div className="text-center p-4 bg-slate-50 rounded-lg">
-                <div className="text-3xl font-bold text-blue-500 mb-2">50+</div>
+                <div className="text-3xl font-bold text-purple-600 mb-2">50+</div>
                 <div className="text-slate-600">Projects Completed</div>
               </div>
               <div className="text-center p-4 bg-slate-50 rounded-lg">
-                <div className="text-3xl font-bold text-blue-500 mb-2">3+</div>
+                <div className="text-3xl font-bold text-purple-600 mb-2">3+</div>
                 <div className="text-slate-600">Years Experience</div>
               </div>
             </div>
