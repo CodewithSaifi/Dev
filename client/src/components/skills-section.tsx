@@ -1,65 +1,68 @@
-import { Laptop, Server, Settings } from "lucide-react";
+import { 
+  SiHtml5, 
+  SiCss3, 
+  SiJavascript, 
+  SiReact, 
+  SiTailwindcss, 
+  SiBootstrap,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiNextdotjs,
+  SiGit,
+  SiGithub,
+  SiTypescript,
+  SiFigma,
+  SiPostman,
+  SiNpm
+} from "react-icons/si";
 
 const frontendSkills = [
-  { name: "HTML/CSS", level: 5 },
-  { name: "JavaScript", level: 5 },
-  { name: "React", level: 4 },
-  { name: "Tailwind CSS", level: 5 },
+  { name: "HTML5", icon: SiHtml5, color: "text-orange-500" },
+  { name: "CSS3", icon: SiCss3, color: "text-blue-500" },
+  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
+  { name: "React", icon: SiReact, color: "text-cyan-400" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-teal-400" },
+  { name: "Bootstrap", icon: SiBootstrap, color: "text-purple-500" },
 ];
 
 const backendSkills = [
-  { name: "Node.js", level: 4 },
-  { name: "Express.js", level: 4 },
-  { name: "MongoDB", level: 4 },
-  { name: "Next.js", level: 4 },
+  { name: "Node.js", icon: SiNodedotjs, color: "text-green-500" },
+  { name: "Express.js", icon: SiExpress, color: "text-slate-300" },
+  { name: "MongoDB", icon: SiMongodb, color: "text-green-400" },
+  { name: "Next.js", icon: SiNextdotjs, color: "text-white" },
 ];
 
 const toolsSkills = [
-  { name: "Git & GitHub", level: 5 },
-  { name: "Bootstrap", level: 4 },
-  { name: "VS Code", level: 5 },
-  { name: "Responsive Design", level: 5 },
+  { name: "Git", icon: SiGit, color: "text-orange-600" },
+  { name: "GitHub", icon: SiGithub, color: "text-white" },
+  { name: "TypeScript", icon: SiTypescript, color: "text-blue-600" },
+  { name: "Figma", icon: SiFigma, color: "text-pink-400" },
+  { name: "Postman", icon: SiPostman, color: "text-orange-400" },
+  { name: "NPM", icon: SiNpm, color: "text-red-500" },
 ];
 
-const StarRating = ({ level }: { level: number }) => {
-  return (
-    <div className="flex space-x-1">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <span
-          key={star}
-          className={`text-lg ${
-            star <= level ? "text-yellow-400" : "text-slate-400"
-          }`}
-        >
-          ★
-        </span>
-      ))}
-    </div>
-  );
-};
+const TechIcon = ({ name, icon: Icon, color }: { name: string; icon: any; color: string }) => (
+  <div className="flex flex-col items-center p-4 bg-slate-800 rounded-lg hover:bg-slate-700 transition-all duration-300 hover:scale-105 group">
+    <Icon className={`text-4xl ${color} mb-3 group-hover:scale-110 transition-transform duration-300`} />
+    <span className="text-sm text-slate-300 text-center font-medium">{name}</span>
+  </div>
+);
 
-const SkillCard = ({ 
-  icon: Icon, 
+const SkillCategory = ({ 
   title, 
   skills, 
   iconColor 
 }: { 
-  icon: any; 
   title: string; 
   skills: typeof frontendSkills;
   iconColor: string;
 }) => (
-  <div className="bg-slate-800 p-8 rounded-xl hover:bg-slate-700 transition-colors duration-300">
-    <div className={`${iconColor} text-3xl mb-4`}>
-      <Icon size={32} />
-    </div>
-    <h3 className="text-xl font-bold mb-4">{title}</h3>
-    <div className="space-y-4">
+  <div className="mb-12">
+    <h3 className={`text-2xl font-bold mb-6 text-center ${iconColor}`}>{title}</h3>
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
       {skills.map((skill) => (
-        <div key={skill.name} className="flex items-center justify-between">
-          <span>{skill.name}</span>
-          <StarRating level={skill.level} />
-        </div>
+        <TechIcon key={skill.name} name={skill.name} icon={skill.icon} color={skill.color} />
       ))}
     </div>
   </div>
@@ -76,53 +79,22 @@ export default function SkillsSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <SkillCard
-            icon={Laptop}
-            title="Frontend Development"
+        <div className="max-w-6xl mx-auto">
+          <SkillCategory
+            title="Frontend Technologies"
             skills={frontendSkills}
             iconColor="text-purple-400"
           />
-          <SkillCard
-            icon={Server}
-            title="Backend Development"
+          <SkillCategory
+            title="Backend Technologies"
             skills={backendSkills}
             iconColor="text-indigo-400"
           />
-          <SkillCard
-            icon={Settings}
-            title="Tools & Others"
+          <SkillCategory
+            title="Tools & Development"
             skills={toolsSkills}
             iconColor="text-pink-400"
           />
-        </div>
-
-        {/* Technology Logos */}
-        <div className="mt-16 text-center">
-          <h3 className="text-2xl font-bold mb-8">Technologies I Work With</h3>
-          <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-orange-500">
-              HTML5
-            </div>
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-blue-500">
-              CSS3
-            </div>
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-yellow-400">
-              JS
-            </div>
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-cyan-400">
-              React
-            </div>
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-green-500">
-              Node.js
-            </div>
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-purple-500">
-              Bootstrap
-            </div>
-            <div className="text-4xl hover:opacity-100 transition-opacity duration-300 text-orange-600">
-              Git
-            </div>
-          </div>
         </div>
       </div>
     </section>
